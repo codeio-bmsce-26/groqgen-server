@@ -20,7 +20,7 @@ class GenerateRequest(BaseModel):
     system: str | None = Field(default=None, max_length=2000)
     model: str = "openai/gpt-oss-120b"
     temperature: float = Field(default=0.7, ge=0, le=2)
-    max_tokens: int = Field(default=1024, ge=1, le=2048)
+    max_tokens: int = Field(default=1024, ge=1, le=5000)
 
 
 def render(template: str, variables: dict[str, str]) -> str:
